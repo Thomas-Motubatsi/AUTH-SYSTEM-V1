@@ -12,6 +12,10 @@ import * as yup from "yup"
 
 
 const schema = yup.object({
+    first_name: yup
+        .string()
+        .trim()
+        .required('First name is a required field'),
     email: yup
         .string()
         .email('Field expects an email address')
@@ -35,6 +39,7 @@ const Register = () => {
 
     const { handleSubmit, control } = useForm({
         defaultValues: {
+            first_name: '',
             email: '',
             password: '',
             password2: '',
@@ -45,6 +50,7 @@ const Register = () => {
     const submission = (data) => {
  
         AxiosInstance.post('register/', {
+            first_name: data.first_name.trim(),
             email: data.email,
             password: data.password,
         })
@@ -63,6 +69,13 @@ const Register = () => {
                 <Box className="Whitebox">
                     <Box className="itembox">
                         <Box className="title">Register </Box>
+                    </Box>
+                    <Box className="itembox">
+                        <MyTextFields
+                            label="First name"
+                            name="first_name"
+                            control={control}
+                        />
                     </Box>
                     <Box className="itembox">
                         <MyTextFields

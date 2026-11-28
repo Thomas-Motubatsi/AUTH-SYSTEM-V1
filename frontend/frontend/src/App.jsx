@@ -13,6 +13,7 @@ import Register from './Componets/Register';
 import Users from './Componets/Users';
 import ProtectedRoute from './Componets/Forms/ProjectedRoutes';
 
+
 function App() {
     const location = useLocation();
 
@@ -51,6 +52,7 @@ function App() {
                                 <Route path="/about" element={<About />} />
                                 <Route path="/tickets" element={<ITTicketPortal />} />
                                 <Route path="/users" element={<Users />} />
+                                <Route path="/create-ticket" element={<ITTicketPortal />} />
                             </Route>
                         </Routes>
                     }

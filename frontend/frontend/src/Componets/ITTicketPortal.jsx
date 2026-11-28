@@ -1,3 +1,4 @@
+
 import { useCallback, useEffect, useState } from 'react';
 import AxiosInstance from './AxiosInstance';
 import './ITTicketPortal.css';
@@ -49,6 +50,7 @@ export default function ITTicketPortal() {
     e.preventDefault();
     setSubmitting(true);
     setError('');
+
     try {
       const response = await AxiosInstance.post('api/tickets/', form);
       setTickets((currentTickets) => [response.data, ...currentTickets]);
@@ -69,27 +71,37 @@ export default function ITTicketPortal() {
       <section className="ticket-panel">
         <h1>IT Tickets</h1>
         <p>Submit a support request or review your existing tickets.</p>
-        {error && <p className="ticket-error" role="alert">{error}</p>}
+
+        {error && (
+          <p className="ticket-error" role="alert">
+            {error}
+          </p>
+        )}
 
         <form className="ticket-form" onSubmit={handleSubmit}>
           <label>
             Title
             <input
+              type="text"
+              placeholder="e.g. Computer not turning on"
               value={form.title}
               onChange={(e) => setForm({ ...form, title: e.target.value })}
               maxLength={200}
               required
             />
           </label>
+
           <label>
             Description
             <textarea
+              placeholder="Describe the problem you are experiencing. Include any error messages and explain when the issue started..."
               value={form.description}
               onChange={(e) => setForm({ ...form, description: e.target.value })}
               required
               rows={4}
             />
           </label>
+
           <label>
             Category
             <select
@@ -97,26 +109,35 @@ export default function ITTicketPortal() {
               onChange={(e) => setForm({ ...form, category: e.target.value })}
             >
               {categories.map(([value, label]) => (
-                <option key={value} value={value}>{label}</option>
+                <option key={value} value={value}>
+                  {label}
+                </option>
               ))}
             </select>
           </label>
+
           <label>
             Department
             <input
+              type="text"
+              placeholder="e.g. Outpatient Department"
               value={form.department}
               onChange={(e) => setForm({ ...form, department: e.target.value })}
               maxLength={120}
             />
           </label>
+
           <label>
             Location
             <input
+              type="text"
+              placeholder="e.g. Block A, Room 12"
               value={form.location}
               onChange={(e) => setForm({ ...form, location: e.target.value })}
               maxLength={150}
             />
           </label>
+
           <button type="submit" disabled={submitting}>
             {submitting ? 'Submitting…' : 'Submit ticket'}
           </button>
@@ -124,6 +145,7 @@ export default function ITTicketPortal() {
 
         <section className="ticket-list" aria-labelledby="ticket-list-title">
           <h2 id="ticket-list-title">Your tickets</h2>
+
           {loading ? (
             <p>Loading tickets…</p>
           ) : tickets.length === 0 ? (
@@ -134,7 +156,9 @@ export default function ITTicketPortal() {
                 <li key={ticket.id}>
                   <h3>{ticket.title}</h3>
                   <p>{ticket.description}</p>
-                  <p>{ticket.category} · {ticket.status} · {ticket.ticket_number}</p>
+                  <p>
+                    {ticket.category} · {ticket.status} · {ticket.ticket_number}
+                  </p>
                 </li>
               ))}
             </ul>

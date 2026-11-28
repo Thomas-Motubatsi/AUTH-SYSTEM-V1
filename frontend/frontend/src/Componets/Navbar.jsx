@@ -19,11 +19,11 @@ import {
     DashboardRounded,
     ConfirmationNumberRounded,
     LogoutRounded,
-    LocalHospitalRounded,
 } from '@mui/icons-material';
 
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import AxiosInstance from './AxiosInstance';
+import logo from '../assets/logo.jpg';
 
 const drawerWidth = 250;
 
@@ -93,15 +93,14 @@ export default function Navbar({ content }) {
                     }}
                 >
                     <Avatar
+                        src={logo}
+                        alt="IT Ticket logo"
                         sx={{
-                            bgcolor: '#172b4d',
                             width: 42,
                             height: 42,
                             borderRadius: 2,
                         }}
-                    >
-                        <LocalHospitalRounded />
-                    </Avatar>
+                    />
 
                     <Box>
                         <Typography
@@ -109,14 +108,14 @@ export default function Navbar({ content }) {
                             fontWeight={800}
                             color="#172b4d"
                         >
-                            IT SUPPORT
+                            IT TICKET
                         </Typography>
 
                         <Typography
                             variant="caption"
                             color="text.secondary"
                         >
-                            Hospital Ticket System
+                            Ticket Management
                         </Typography>
                     </Box>
                 </Box>
