@@ -1,6 +1,6 @@
 import axios from 'axios'
 
-const baseurl = 'http://localhost:8000/'
+const baseurl = 'https://auth-system-v1-production.up.railway.app/'
 
 const AxiosInstance = axios.create({
     baseURL: baseurl,
